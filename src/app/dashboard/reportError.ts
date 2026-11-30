@@ -6,6 +6,10 @@
  * (see the `no-console` rule in eslint.config.mjs). Pass `context` to say what
  * was being attempted, e.g. `reportError(err, "Failed to copy to clipboard")`.
  */
+import { setErrorReporter } from "../../lib/report-error";
+
+export { setErrorReporter };
+
 export function reportError(error: unknown, context?: string): void {
   const err: Error & { digest?: string } =
     error instanceof Error ? error : new Error(String(error));
@@ -21,5 +25,4 @@ export function reportError(error: unknown, context?: string): void {
   }
   console.error(err);
 }
-export { reportError, setErrorReporter } from "../../lib/report-error";
 export type { ErrorContext, ErrorReporter } from "../../lib/report-error";
