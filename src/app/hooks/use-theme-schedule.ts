@@ -65,6 +65,7 @@ export function resolveScheduledTheme(
 
 export function toMinutes(time: string): number {
   const [h, m] = time.split(':').map(Number);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return 0;
   return h * 60 + m;
 }
 
